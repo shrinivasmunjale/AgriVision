@@ -62,7 +62,9 @@ export default function Layout({ children }) {
       <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col">
         <div className="flex flex-col flex-1 min-h-0 bg-surface-card border-r border-border-subtle">
           <div className="flex items-center h-16 flex-shrink-0 px-4 border-b border-border-subtle">
-            <h1 className="text-xl font-bold text-primary-400">AgriVision AI</h1>
+            <Link href="/" className="text-xl font-bold text-primary-400">
+              AgriVision AI
+            </Link>
           </div>
           <nav className="flex-1 px-2 py-4 space-y-1">
             {navItems.map((item) => {
@@ -129,7 +131,7 @@ export default function Layout({ children }) {
       <main className="lg:pl-64 pb-20 lg:pb-0">
         {/* Sticky top header */}
         <header className="sticky top-0 z-30 bg-surface-base/80 backdrop-blur-xl border-b border-border-subtle px-4 lg:px-8 flex items-center justify-between h-16">
-          <h1 className="text-lg font-bold text-text-primary truncate">{title}</h1>
+          <p className="text-lg font-bold text-text-primary truncate">{title}</p>
           <div className="flex items-center gap-2">
             <ThemeToggle className="lg:hidden" />
             <LanguageToggle />

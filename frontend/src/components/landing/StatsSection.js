@@ -19,13 +19,12 @@ export default function StatsSection() {
           subtitle="A reliable, modern foundation for smarter agriculture."
         />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-          {stats.map((s, i) => (
+          {stats.map((s) => (
             <StatCard
               key={s.label}
               label={s.label}
               value={s.value}
               suffix={s.suffix}
-              delay={i * 0.1}
             />
           ))}
         </div>

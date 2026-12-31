@@ -4,8 +4,9 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { predictionsAPI, getImageUrl } from '@/lib/api'
+import { predictionsAPI } from '@/lib/api'
 import Layout from '@/components/Layout'
+import PredictionThumbnail from '@/components/PredictionThumbnail'
 import { Search, Trash2, AlertTriangle, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
@@ -142,13 +143,10 @@ export default function HistoryPage() {
                       className="bg-surface-card rounded-xl overflow-hidden border border-border-subtle hover:border-primary-400 transition-colors"
                     >
                       <div className="aspect-video bg-surface-base relative overflow-hidden">
-                        <img
-                          src={getImageUrl(prediction.image_url)}
-                          alt="Leaf scan"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                          onError={(e) => {
-                            e.target.src = '/placeholder-leaf.png'
-                          }}
+                        <PredictionThumbnail
+                          src={prediction.image_url}
+                          alt={`Tomato leaf scan result: ${prediction.disease_name || 'Unknown'}`}
+                          className="object-cover group-hover:scale-105 transition-transform"
                         />
                       </div>
                       <div className="p-4 pr-12">

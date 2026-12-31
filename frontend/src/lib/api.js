@@ -55,6 +55,37 @@ export const getImageUrl = (url) => {
   return formatted
 }
 
+const KNOWN_IMAGE_HOST_SUFFIXES = [
+  '.azurewebsites.net',
+  '.r2.cloudflarestorage.com',
+  '.supabase.co',
+]
+const KNOWN_IMAGE_HOSTS = [
+  'images.unsplash.com',
+  'mock-storage.agrivision.ai',
+  'localhost',
+  '127.0.0.1',
+]
+
+/**
+ * Prevents Next.js Image Optimization runtime errors on data URLs, blob URLs,
+ * or unexpected dynamic external hosts while keeping optimization enabled for
+ * local assets and configured remotePatterns.
+ */
+export const shouldUnoptimizeImage = (url) => {
+  if (!url) return false
+  if (url.startsWith('/')) return false
+  if (url.startsWith('data:') || url.startsWith('blob:')) return true
+  try {
+    const { hostname } = new URL(url)
+    if (KNOWN_IMAGE_HOSTS.includes(hostname)) return false
+    if (KNOWN_IMAGE_HOST_SUFFIXES.some((suffix) => hostname.endsWith(suffix))) return false
+    return true
+  } catch {
+    return true
+  }
+}
+
 export const api = axios.create({
   baseURL: API_URL,
   headers: {

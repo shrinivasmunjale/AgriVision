@@ -9,6 +9,7 @@ import Layout from '@/components/Layout'
 import { Camera, TrendingUp, CheckCircle, AlertTriangle } from 'lucide-react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import Image from 'next/image'
 import WeatherWidget from '@/components/WeatherWidget'
 import FarmingTips from '@/components/FarmingTips'
 
@@ -171,11 +172,13 @@ export default function DashboardPage() {
                   label: 'Tomato Rows'
                 }
               ].map((img, idx) => (
-                <div key={idx} className="relative rounded-lg overflow-hidden group">
-                  <img
+                <div key={idx} className="relative h-32 rounded-lg overflow-hidden group">
+                  <Image
                     src={img.url}
-                    alt={img.label}
-                    className="w-full h-32 object-cover group-hover:scale-110 transition-transform duration-300"
+                    alt={`${img.label} for tomato crop monitoring`}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="object-cover group-hover:scale-110 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-2">
                     <span className="text-white text-xs font-medium">{img.label}</span>

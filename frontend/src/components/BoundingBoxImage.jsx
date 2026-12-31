@@ -1,9 +1,10 @@
 'use client'
 
 import React, { useState, useRef, useEffect, useCallback } from 'react'
+import Image from 'next/image'
 import { Eye, EyeOff, Sparkles, Scan, Maximize2, ShieldAlert, CheckCircle2 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { getImageUrl } from '@/lib/api'
+import { getImageUrl, shouldUnoptimizeImage } from '@/lib/api'
 
 /**
  * BoundingBoxImage
@@ -161,6 +162,8 @@ export default function BoundingBoxImage({
 
   const hasBoxes = activeBoxes.length > 0
 
+  const resolvedSrc = imgError ? '/placeholder-leaf.png' : getImageUrl(src)
+
   return (
     <div className={`relative w-full rounded-2xl overflow-hidden bg-surface-card border border-border-subtle group ${className}`}>
       {/* Image Display Container */}
@@ -168,12 +171,15 @@ export default function BoundingBoxImage({
         ref={containerRef}
         className={`relative w-full ${heightClass} flex items-center justify-center bg-surface-base overflow-hidden`}
       >
-        <img
+        <Image
           ref={imgRef}
-          src={imgError ? '/placeholder-leaf.png' : getImageUrl(src)}
+          src={resolvedSrc}
           alt={alt}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          unoptimized={shouldUnoptimizeImage(resolvedSrc)}
           onLoad={updateImgRect}
-          className="w-full h-full object-contain select-none"
+          className="object-contain select-none"
           onError={() => setImgError(true)}
         />
 

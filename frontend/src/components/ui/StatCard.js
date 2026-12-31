@@ -1,20 +1,11 @@
-import { motion } from 'framer-motion'
-
 export default function StatCard({
   label,
   value,
   icon: Icon,
   suffix = '',
-  delay = 0,
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay, duration: 0.4 }}
-      className="bg-surface-card rounded-2xl p-6 border border-border-subtle"
-    >
+    <div className="bg-surface-card rounded-2xl p-6 border border-border-subtle">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-text-secondary text-sm mb-1">{label}</p>
@@ -33,6 +24,6 @@ export default function StatCard({
           </div>
         )}
       </div>
-    </motion.div>
+    </div>
   )
 }

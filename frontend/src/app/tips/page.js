@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { useQuery } from '@tanstack/react-query'
 import { motion } from 'framer-motion'
 import { Lightbulb, RefreshCw } from 'lucide-react'
@@ -62,6 +63,23 @@ export default function TipsPage() {
               ))}
             </div>
           )}
+
+          <Card className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="text-lg font-bold text-text-primary">
+                Need help identifying tomato leaf symptoms?
+              </h2>
+              <p className="text-sm text-text-secondary mt-1">
+                Browse our guides for early blight, late blight, leaf mold, and yellow leaf curl virus.
+              </p>
+            </div>
+            <Link
+              href="/diseases"
+              className="inline-flex items-center justify-center rounded-full bg-primary-400 text-white hover:bg-primary-500 px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors"
+            >
+              Disease Guides
+            </Link>
+          </Card>
         </motion.div>
       </div>
     </Layout>

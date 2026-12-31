@@ -11,6 +11,7 @@ import { Upload, X, Loader, AlertTriangle, Camera as CameraIcon, Sparkles, Leaf,
 import { motion, AnimatePresence } from 'framer-motion'
 import { useI18n } from '@/contexts/I18nContext'
 import Link from 'next/link'
+import Image from 'next/image'
 import BoundingBoxImage from '@/components/BoundingBoxImage'
 import RecommendationCard from '@/components/RecommendationCard'
 
@@ -319,12 +320,15 @@ export default function ScanPage() {
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.8 }}
-                      className="relative group"
+                      className="relative h-32 group"
                     >
-                      <img
+                      <Image
                         src={preview}
-                        alt={`Preview ${index + 1}`}
-                        className="w-full h-32 object-cover rounded-xl border border-border-subtle"
+                        alt={files[index]?.name ? `Selected tomato leaf image: ${files[index].name}` : `Selected tomato leaf preview ${index + 1}`}
+                        fill
+                        sizes="(max-width: 768px) 50vw, 25vw"
+                        unoptimized
+                        className="object-cover rounded-xl border border-border-subtle"
                       />
                       <button
                         onClick={() => removeFile(index)}

@@ -4,8 +4,11 @@ const path = require('path')
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['images.unsplash.com', 'mock-storage.agrivision.ai', 'localhost', 'agrivision-c6e6hjc6fegmgdda.centralindia-01.azurewebsites.net'],
     remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
       {
         protocol: 'https',
         hostname: '**.azurewebsites.net',
@@ -15,8 +18,20 @@ const nextConfig = {
         hostname: '**.r2.cloudflarestorage.com',
       },
       {
+        protocol: 'https',
+        hostname: '**.supabase.co',
+      },
+      {
+        protocol: 'https',
+        hostname: 'mock-storage.agrivision.ai',
+      },
+      {
         protocol: 'http',
         hostname: 'localhost',
+      },
+      {
+        protocol: 'http',
+        hostname: '127.0.0.1',
       },
     ],
   },
@@ -30,10 +45,10 @@ const nextConfig = {
       '@/lib': path.resolve(__dirname, 'src/lib'),
       '@/app': path.resolve(__dirname, 'src/app'),
     }
-    
+
     // Ensure proper module resolution
     config.resolve.extensions = ['.js', '.jsx', '.json']
-    
+
     return config
   },
 }

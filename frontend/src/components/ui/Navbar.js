@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import Logo from '@/components/ui/Logo'
@@ -11,9 +10,9 @@ import LanguageToggle from '@/components/ui/LanguageToggle'
 import { useAuth } from '@/contexts/AuthContext'
 
 const navLinks = [
-  { label: 'Features', href: '#features' },
-  { label: 'How it works', href: '#how-it-works' },
-  { label: 'Stats', href: '#stats' },
+  { label: 'Features', href: '/#features' },
+  { label: 'How it works', href: '/#how-it-works' },
+  { label: 'Diseases', href: '/diseases' },
   { label: 'Tips', href: '/tips' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
@@ -29,15 +28,15 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 lg:h-20">
           <Logo />
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="text-sm font-medium text-text-secondary hover:text-primary-400 transition-colors"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -63,6 +62,7 @@ export default function Navbar() {
               onClick={() => setOpen((o) => !o)}
               className="md:hidden w-10 h-10 rounded-lg flex items-center justify-center text-text-primary bg-surface-card"
               aria-label="Toggle menu"
+              aria-expanded={open}
             >
               {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -71,20 +71,19 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <motion.nav
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
+        <nav
+          aria-label="Mobile navigation"
           className="md:hidden border-t border-border-subtle bg-surface-base px-4 py-4 space-y-2"
         >
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
               className="block px-3 py-2.5 rounded-lg text-text-secondary hover:text-primary-400 hover:bg-surface-card transition-colors"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
           {!user && !loading && (
             <Link
@@ -95,7 +94,7 @@ export default function Navbar() {
               Get Started <ArrowRight className="w-4 h-4" />
             </Link>
           )}
-        </motion.nav>
+        </nav>
       )}
     </header>
   )

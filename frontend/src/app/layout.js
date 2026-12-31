@@ -1,46 +1,52 @@
-
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { Providers } from './providers'
+import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION } from '@/lib/seo'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], display: 'swap' })
+
+const verification = {}
+if (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION) {
+  verification.google = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+}
+if (process.env.NEXT_PUBLIC_YANDEX_VERIFICATION) {
+  verification.yandex = process.env.NEXT_PUBLIC_YANDEX_VERIFICATION
+}
 
 export const metadata = {
-  metadataBase: new URL('https://www.agrivisioncare.tech'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'AgriVision AI - Crop Disease Detection',
-    template: '%s | AgriVision AI',
+    default: `${SITE_NAME} - Tomato Leaf Disease Detection`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    'AI-powered tomato leaf disease detection and treatment recommendations. Accurate diagnosis with evidence-based treatment from ICAR, PPQS, and Agricultural Universities.',
-  keywords: [
-    'tomato disease detection',
-    'crop disease AI',
-    'agricultural technology',
-    'plant disease diagnosis',
-    'smart farming',
-    'precision agriculture',
-    'tomato farming',
-    'disease management',
-  ],
-  authors: [{ name: 'AgriVision AI' }],
-  creator: 'AgriVision AI',
-  publisher: 'AgriVision AI',
+  description: DEFAULT_DESCRIPTION,
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://www.agrivisioncare.tech',
-    title: 'AgriVision AI - Crop Disease Detection',
-    description:
-      'AI-powered tomato leaf disease detection and treatment recommendations. Accurate diagnosis with evidence-based treatment from ICAR, PPQS, and Agricultural Universities.',
-    siteName: 'AgriVision AI',
+    url: SITE_URL,
+    title: `${SITE_NAME} - Tomato Leaf Disease Detection`,
+    description: DEFAULT_DESCRIPTION,
+    siteName: SITE_NAME,
+    images: [
+      {
+        url: `${SITE_URL}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} - Tomato Leaf Disease Detection`,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AgriVision AI - Crop Disease Detection',
-    description:
-      'AI-powered tomato leaf disease detection and treatment recommendations',
-    creator: '@agrivisionai',
+    title: `${SITE_NAME} - Tomato Leaf Disease Detection`,
+    description: DEFAULT_DESCRIPTION,
+    images: [`${SITE_URL}/opengraph-image`],
   },
   robots: {
     index: true,
@@ -53,10 +59,7 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code-here',
-    yandex: 'your-yandex-verification-code-here',
-  },
+  ...(Object.keys(verification).length > 0 ? { verification } : {}),
 }
 
 // Set the persisted theme before paint to avoid a flash of the wrong theme

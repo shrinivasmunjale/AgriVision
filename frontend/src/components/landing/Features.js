@@ -1,6 +1,3 @@
-'use client'
-
-import { motion } from 'framer-motion'
 import {
   ScanSearch,
   FlaskConical,
@@ -16,33 +13,33 @@ import Card from '@/components/ui/Card'
 const features = [
   {
     icon: ScanSearch,
-    title: 'AI Disease Detection',
-    desc: 'Upload a photo of your crop and our EfficientNet AI instantly identifies diseases with a confidence score.',
+    title: 'AI Tomato Leaf Detection',
+    desc: 'Upload a clear photo of a tomato leaf and our EfficientNet-based classifier identifies common diseases with a confidence score.',
   },
   {
     icon: FlaskConical,
-    title: 'Smart Treatment Plans',
-    desc: 'Get personalized pesticide and fertilizer recommendations tailored to your specific diagnosis.',
+    title: 'Reference Management Guidance',
+    desc: 'Review disease summaries, fertilizer schedules, and reference notes alongside each diagnosis before consulting a local specialist.',
   },
   {
     icon: FileText,
     title: 'PDF Diagnosis Reports',
-    desc: 'Download professional, shareable PDF reports for your records, veterinarians, or consultants.',
+    desc: 'Download shareable PDF reports of single or batch leaf scans for your farm records and agricultural advisors.',
   },
   {
     icon: BarChart3,
-    title: 'Farm Analytics',
-    desc: 'Track crop health trends over time with a personalized dashboard of your scan history.',
+    title: 'Farm Scan Analytics',
+    desc: 'Track tomato crop health trends over time through a personal dashboard and searchable scan history.',
   },
   {
     icon: ShieldCheck,
-    title: 'Expert Role Support',
-    desc: 'Built for farmers, agricultural experts, and admins with role-based access and management.',
+    title: 'Role-Based Access',
+    desc: 'Built for farmers, agricultural experts, and administrators with authenticated account access.',
   },
   {
     icon: Sprout,
     title: 'Digital Crop Records',
-    desc: 'Your complete scan history stays organized and searchable for smarter, data-driven decisions.',
+    desc: 'Keep your tomato leaf scans organized by date and diagnosis for better seasonal planning.',
   },
 ]
 
@@ -52,30 +49,22 @@ export default function Features() {
       <Container>
         <SectionHeading
           eyebrow="Features"
-          title="Everything you need to protect your crops"
-          subtitle="A complete toolkit that turns a simple photo into confident farm decisions."
+          title="Everything you need to monitor tomato leaf health"
+          subtitle="A practical toolkit that turns a clear leaf photo into organized diagnosis records and guidance."
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((f, i) => {
+          {features.map((f) => {
             const Icon = f.icon
             return (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: (i % 3) * 0.1, duration: 0.5 }}
-              >
-                <Card hover className="h-full">
-                  <div className="w-12 h-12 rounded-xl bg-primary-400/15 flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6 text-primary-400" />
-                  </div>
-                  <h3 className="text-lg font-bold text-text-primary mb-2">
-                    {f.title}
-                  </h3>
-                  <p className="text-text-secondary leading-relaxed">{f.desc}</p>
-                </Card>
-              </motion.div>
+              <Card key={f.title} hover className="h-full">
+                <div className="w-12 h-12 rounded-xl bg-primary-400/15 flex items-center justify-center mb-4">
+                  <Icon className="w-6 h-6 text-primary-400" aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-bold text-text-primary mb-2">
+                  {f.title}
+                </h3>
+                <p className="text-text-secondary leading-relaxed">{f.desc}</p>
+              </Card>
             )
           })}
         </div>

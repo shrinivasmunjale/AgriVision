@@ -1,6 +1,6 @@
+import { SITE_URL } from '@/lib/seo'
+
 export default function robots() {
-  const baseUrl = 'https://www.agrivisioncare.tech'
-  
   return {
     rules: [
       {
@@ -12,6 +12,7 @@ export default function robots() {
           '/profile/',
           '/dashboard/',
           '/history/',
+          '/auth/reset-password',
         ],
       },
       {
@@ -23,9 +24,11 @@ export default function robots() {
           '/profile/',
           '/dashboard/',
           '/history/',
+          '/auth/reset-password',
         ],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   }
 }
